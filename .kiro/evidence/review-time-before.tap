@@ -1,0 +1,567 @@
+
+> ghost-receipt@1.0.0 test
+> node --test tests/*.test.js
+
+TAP version 13
+# Subtest: A-01: conflict group must include pre-invalid variant (pkg mismatch)
+ok 1 - A-01: conflict group must include pre-invalid variant (pkg mismatch)
+  ---
+  duration_ms: 2.791482
+  type: 'test'
+  ...
+# Subtest: A-01b: conflict group includes pre-invalid variant (bad amountCents)
+ok 2 - A-01b: conflict group includes pre-invalid variant (bad amountCents)
+  ---
+  duration_ms: 0.558176
+  type: 'test'
+  ...
+# Subtest: A-01c: sibling item is still eligible when different-ID conflict is held
+ok 3 - A-01c: sibling item is still eligible when different-ID conflict is held
+  ---
+  duration_ms: 0.313947
+  type: 'test'
+  ...
+# Subtest: A-02a: reconcile(null) must not throw; returns Needs evidence
+ok 4 - A-02a: reconcile(null) must not throw; returns Needs evidence
+  ---
+  duration_ms: 0.33081
+  type: 'test'
+  ...
+# Subtest: A-02b: reconcile(undefined) must not throw; returns Needs evidence
+ok 5 - A-02b: reconcile(undefined) must not throw; returns Needs evidence
+  ---
+  duration_ms: 0.177814
+  type: 'test'
+  ...
+# Subtest: A-02c: reconcile({}) must not throw; returns Needs evidence with zero totals
+ok 6 - A-02c: reconcile({}) must not throw; returns Needs evidence with zero totals
+  ---
+  duration_ms: 0.20443
+  type: 'test'
+  ...
+# Subtest: A-02d: null event in events array must not throw; treated as Needs evidence row
+ok 7 - A-02d: null event in events array must not throw; treated as Needs evidence row
+  ---
+  duration_ms: 0.324972
+  type: 'test'
+  ...
+# Subtest: A-02e: null order must not throw; returns Needs evidence
+ok 8 - A-02e: null order must not throw; returns Needs evidence
+  ---
+  duration_ms: 0.150094
+  type: 'test'
+  ...
+# Subtest: A-02f: explicit valid order + events:[] returns Verified with zero totals
+ok 9 - A-02f: explicit valid order + events:[] returns Verified with zero totals
+  ---
+  duration_ms: 0.321208
+  type: 'test'
+  ...
+# Subtest: A-03a: item with id "__proto__" must not corrupt the prototype
+ok 10 - A-03a: item with id "__proto__" must not corrupt the prototype
+  ---
+  duration_ms: 0.453879
+  type: 'test'
+  ...
+# Subtest: A-03b: item with id "hasOwnProperty" must not break lookups
+ok 11 - A-03b: item with id "hasOwnProperty" must not break lookups
+  ---
+  duration_ms: 0.225171
+  type: 'test'
+  ...
+# Subtest: A-04a: event id of 0 (number) must be treated as invalid/held
+ok 12 - A-04a: event id of 0 (number) must be treated as invalid/held
+  ---
+  duration_ms: 0.159841
+  type: 'test'
+  ...
+# Subtest: A-04b: whitespace-only timestamp must be treated as invalid
+ok 13 - A-04b: whitespace-only timestamp must be treated as invalid
+  ---
+  duration_ms: 0.137843
+  type: 'test'
+  ...
+# Subtest: A-05: duplicate item IDs in order.items — behaviour must be safe
+ok 14 - A-05: duplicate item IDs in order.items — behaviour must be safe
+  ---
+  duration_ms: 1.181478
+  type: 'test'
+  ...
+# Subtest: A-06: many large-amount events must not produce non-safe-integer aggregates
+ok 15 - A-06: many large-amount events must not produce non-safe-integer aggregates
+  ---
+  duration_ms: 0.189418
+  type: 'test'
+  ...
+# Subtest: A-06b: single event at MAX_SAFE_INTEGER amount processes correctly
+ok 16 - A-06b: single event at MAX_SAFE_INTEGER amount processes correctly
+  ---
+  duration_ms: 0.143264
+  type: 'test'
+  ...
+# Subtest: A-07a: cap eligible amounts are deterministic regardless of arrival order
+ok 17 - A-07a: cap eligible amounts are deterministic regardless of arrival order
+  ---
+  duration_ms: 0.22165
+  type: 'test'
+  ...
+# Subtest: A-07b: eligibleCents is present on every row
+ok 18 - A-07b: eligibleCents is present on every row
+  ---
+  duration_ms: 0.154096
+  type: 'test'
+  ...
+# Subtest: A-08a: missing order field returns Needs evidence with zero eligible
+ok 19 - A-08a: missing order field returns Needs evidence with zero eligible
+  ---
+  duration_ms: 0.116835
+  type: 'test'
+  ...
+# Subtest: A-08b: missing events field returns Verified with zero totals
+ok 20 - A-08b: missing events field returns Verified with zero totals
+  ---
+  duration_ms: 0.145782
+  type: 'test'
+  ...
+# Subtest: A-09: valid exact-replay and held event for same item are independent
+ok 21 - A-09: valid exact-replay and held event for same item are independent
+  ---
+  duration_ms: 0.73544
+  type: 'test'
+  ...
+# Subtest: A-10: conflict where only itemId differs within same event ID
+ok 22 - A-10: conflict where only itemId differs within same event ID
+  ---
+  duration_ms: 0.178618
+  type: 'test'
+  ...
+# Subtest: A-11: invalid amountCents never produces NaN/Infinity in aggregates
+ok 23 - A-11: invalid amountCents never produces NaN/Infinity in aggregates
+  ---
+  duration_ms: 0.294267
+  type: 'test'
+  ...
+# Subtest: A-12: conflict where only timestamp differs within same event ID
+ok 24 - A-12: conflict where only timestamp differs within same event ID
+  ---
+  duration_ms: 0.127012
+  type: 'test'
+  ...
+# Subtest: Review: ambiguous, unzoned and impossible dates need evidence
+not ok 25 - Review: ambiguous, unzoned and impossible dates need evidence
+  ---
+  duration_ms: 2.586763
+  type: 'test'
+  location: './tests/reconcile-time.test.js:8:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    2026-10-31
+    + actual - expected
+    
+    + 'Verified'
+    - 'Needs evidence'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'Needs evidence'
+  actual: 'Verified'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (./tests/reconcile-time.test.js:11:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: Review: chronological record order compares actual instants across time zones
+not ok 26 - Review: chronological record order compares actual instants across time zones
+  ---
+  duration_ms: 1.516136
+  type: 'test'
+  location: './tests/reconcile-time.test.js:18:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      [
+    +   'E-LATE',
+        'E-EARLY',
+    -   'E-LATE'
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 'E-EARLY'
+    1: 'E-LATE'
+  actual:
+    0: 'E-LATE'
+    1: 'E-EARLY'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (./tests/reconcile-time.test.js:24:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: B-01a: reconcile({}) → Needs evidence, totalCents=0, non-empty errors
+ok 27 - B-01a: reconcile({}) → Needs evidence, totalCents=0, non-empty errors
+  ---
+  duration_ms: 2.395721
+  type: 'test'
+  ...
+# Subtest: B-01b: reconcile({order:validOrder}) missing events key → Needs evidence
+ok 28 - B-01b: reconcile({order:validOrder}) missing events key → Needs evidence
+  ---
+  duration_ms: 0.274003
+  type: 'test'
+  ...
+# Subtest: B-01c: reconcile({events:[]}) missing order key → Needs evidence
+ok 29 - B-01c: reconcile({events:[]}) missing order key → Needs evidence
+  ---
+  duration_ms: 0.173598
+  type: 'test'
+  ...
+# Subtest: B-01d: reconcile({events:[validEv]}) missing order key → Needs evidence
+ok 30 - B-01d: reconcile({events:[validEv]}) missing order key → Needs evidence
+  ---
+  duration_ms: 0.243911
+  type: 'test'
+  ...
+# Subtest: B-01e: order is non-object (string) → Needs evidence
+ok 31 - B-01e: order is non-object (string) → Needs evidence
+  ---
+  duration_ms: 0.126412
+  type: 'test'
+  ...
+# Subtest: B-01f: order is a number → Needs evidence
+ok 32 - B-01f: order is a number → Needs evidence
+  ---
+  duration_ms: 0.102806
+  type: 'test'
+  ...
+# Subtest: B-01g: events is non-array (object) → Needs evidence
+ok 33 - B-01g: events is non-array (object) → Needs evidence
+  ---
+  duration_ms: 0.177971
+  type: 'test'
+  ...
+# Subtest: B-01h: events is a string → Needs evidence
+ok 34 - B-01h: events is a string → Needs evidence
+  ---
+  duration_ms: 0.109809
+  type: 'test'
+  ...
+# Subtest: B-01i: order.id missing → Needs evidence
+ok 35 - B-01i: order.id missing → Needs evidence
+  ---
+  duration_ms: 0.342024
+  type: 'test'
+  ...
+# Subtest: B-01j: order.id is null → Needs evidence
+ok 36 - B-01j: order.id is null → Needs evidence
+  ---
+  duration_ms: 0.304617
+  type: 'test'
+  ...
+# Subtest: B-01k: order.id is empty string → Needs evidence
+ok 37 - B-01k: order.id is empty string → Needs evidence
+  ---
+  duration_ms: 1.081747
+  type: 'test'
+  ...
+# Subtest: B-01l: order.items is not an array (object) → Needs evidence
+ok 38 - B-01l: order.items is not an array (object) → Needs evidence
+  ---
+  duration_ms: 0.111771
+  type: 'test'
+  ...
+# Subtest: B-01m: order.items is a string → Needs evidence
+ok 39 - B-01m: order.items is a string → Needs evidence
+  ---
+  duration_ms: 0.089448
+  type: 'test'
+  ...
+# Subtest: B-02: valid order + explicit events:[] → Verified, all zeros, no errors
+ok 40 - B-02: valid order + explicit events:[] → Verified, all zeros, no errors
+  ---
+  duration_ms: 0.149025
+  type: 'test'
+  ...
+# Subtest: B-03a: event id=0 (number) → Needs evidence
+ok 41 - B-03a: event id=0 (number) → Needs evidence
+  ---
+  duration_ms: 0.119096
+  type: 'test'
+  ...
+# Subtest: B-03b: event id=false (boolean) → Needs evidence
+ok 42 - B-03b: event id=false (boolean) → Needs evidence
+  ---
+  duration_ms: 0.096378
+  type: 'test'
+  ...
+# Subtest: B-03c: event timestamp=" " (whitespace only) → Needs evidence
+ok 43 - B-03c: event timestamp=" " (whitespace only) → Needs evidence
+  ---
+  duration_ms: 0.111723
+  type: 'test'
+  ...
+# Subtest: B-03d: event timestamp="   " (multiple spaces) → Needs evidence
+ok 44 - B-03d: event timestamp="   " (multiple spaces) → Needs evidence
+  ---
+  duration_ms: 0.156905
+  type: 'test'
+  ...
+# Subtest: B-03e: event timestamp=42 (number) → Needs evidence
+ok 45 - B-03e: event timestamp=42 (number) → Needs evidence
+  ---
+  duration_ms: 0.322252
+  type: 'test'
+  ...
+# Subtest: B-03f: event itemId=0 (number) → Needs evidence
+ok 46 - B-03f: event itemId=0 (number) → Needs evidence
+  ---
+  duration_ms: 0.189217
+  type: 'test'
+  ...
+# Subtest: B-03g: event packageId=99 (number) → Needs evidence
+ok 47 - B-03g: event packageId=99 (number) → Needs evidence
+  ---
+  duration_ms: 0.115677
+  type: 'test'
+  ...
+# Subtest: B-03h: nonempty syntactically valid ISO timestamp with explicit timezone → Verified
+ok 48 - B-03h: nonempty syntactically valid ISO timestamp with explicit timezone → Verified
+  ---
+  duration_ms: 0.11418
+  type: 'test'
+  ...
+# Subtest: B-03i: event id="" (empty string) → Needs evidence
+ok 49 - B-03i: event id="" (empty string) → Needs evidence
+  ---
+  duration_ms: 0.082966
+  type: 'test'
+  ...
+# Subtest: B-03j: event id="  " (whitespace id) → Needs evidence
+ok 50 - B-03j: event id="  " (whitespace id) → Needs evidence
+  ---
+  duration_ms: 0.082944
+  type: 'test'
+  ...
+# Subtest: B-03k: invalid ISO date text "not-a-date" → Needs evidence
+ok 51 - B-03k: invalid ISO date text "not-a-date" → Needs evidence
+  ---
+  duration_ms: 0.086427
+  type: 'test'
+  ...
+# Subtest: B-03l: duplicate order item IDs - events for that item held
+ok 52 - B-03l: duplicate order item IDs - events for that item held
+  ---
+  duration_ms: 0.247287
+  type: 'test'
+  ...
+# Subtest: B-04a: exact replay + valid sibling – all permutations identical
+ok 53 - B-04a: exact replay + valid sibling – all permutations identical
+  ---
+  duration_ms: 1.263456
+  type: 'test'
+  ...
+# Subtest: B-04b: same-ID valid/invalid package conflict + valid sibling – all permutations identical
+ok 54 - B-04b: same-ID valid/invalid package conflict + valid sibling – all permutations identical
+  ---
+  duration_ms: 0.554935
+  type: 'test'
+  ...
+# Subtest: B-04c: different contents sharing ID AND timestamp – all permutations identical
+ok 55 - B-04c: different contents sharing ID AND timestamp – all permutations identical
+  ---
+  duration_ms: 0.292936
+  type: 'test'
+  ...
+# Subtest: B-04d: capped 3-event fixture with remainder cents – all permutations identical
+ok 56 - B-04d: capped 3-event fixture with remainder cents – all permutations identical
+  ---
+  duration_ms: 0.407374
+  type: 'test'
+  ...
+# Subtest: B-05a: replay multiplicity 1-10 combined with valid sibling – all permutations per count consistent
+ok 57 - B-05a: replay multiplicity 1-10 combined with valid sibling – all permutations per count consistent
+  ---
+  duration_ms: 1.754512
+  type: 'test'
+  ...
+# Subtest: B-06a: two large events capped at MAX_SAFE_INTEGER – accounting identity holds
+ok 58 - B-06a: two large events capped at MAX_SAFE_INTEGER – accounting identity holds
+  ---
+  duration_ms: 0.179541
+  type: 'test'
+  ...
+# Subtest: B-06b: multi-item cap reductions near MAX_SAFE_INTEGER – aggregates stay safe
+ok 59 - B-06b: multi-item cap reductions near MAX_SAFE_INTEGER – aggregates stay safe
+  ---
+  duration_ms: 0.120535
+  type: 'test'
+  ...
+# Subtest: B-06c: sum of capReductionCents across items near MAX_SAFE_INTEGER stays safe
+ok 60 - B-06c: sum of capReductionCents across items near MAX_SAFE_INTEGER stays safe
+  ---
+  duration_ms: 0.126376
+  type: 'test'
+  ...
+# Subtest: B-06d: aggregate overflow → Needs evidence, no Verified row advertises eligibleCents
+ok 61 - B-06d: aggregate overflow → Needs evidence, no Verified row advertises eligibleCents
+  ---
+  duration_ms: 0.189981
+  type: 'test'
+  ...
+# Subtest: B-07a: bad amountCents event does not add to any aggregate bucket
+ok 62 - B-07a: bad amountCents event does not add to any aggregate bucket
+  ---
+  duration_ms: 0.139595
+  type: 'test'
+  ...
+# Subtest: B-07b: event with amountCents=Infinity → Needs evidence, aggregates unaffected
+ok 63 - B-07b: event with amountCents=Infinity → Needs evidence, aggregates unaffected
+  ---
+  duration_ms: 0.118065
+  type: 'test'
+  ...
+# Subtest: T-01: exact replay – second arrival is Duplicate; totalCents = 4200
+ok 64 - T-01: exact replay – second arrival is Duplicate; totalCents = 4200
+  ---
+  duration_ms: 3.76057
+  type: 'test'
+  ...
+# Subtest: T-01b: replay – payload field order does not affect Duplicate detection
+ok 65 - T-01b: replay – payload field order does not affect Duplicate detection
+  ---
+  duration_ms: 0.287191
+  type: 'test'
+  ...
+# Subtest: T-01c: replay multiplicity – only first counts; rest are Duplicate
+ok 66 - T-01c: replay multiplicity – only first counts; rest are Duplicate
+  ---
+  duration_ms: 1.202207
+  type: 'test'
+  ...
+# Subtest: T-02: same timestamp, distinct IDs → both Verified; totalCents = 6000
+ok 67 - T-02: same timestamp, distinct IDs → both Verified; totalCents = 6000
+  ---
+  duration_ms: 0.203752
+  type: 'test'
+  ...
+# Subtest: T-03: package mismatch → Needs evidence; totalCents = 0
+ok 68 - T-03: package mismatch → Needs evidence; totalCents = 0
+  ---
+  duration_ms: 0.161252
+  type: 'test'
+  ...
+# Subtest: T-04: conflicting payloads → entire ID group is Needs evidence
+ok 69 - T-04: conflicting payloads → entire ID group is Needs evidence
+  ---
+  duration_ms: 0.179178
+  type: 'test'
+  ...
+# Subtest: T-04b: conflicting IDs in both arrival orders still hold
+ok 70 - T-04b: conflicting IDs in both arrival orders still hold
+  ---
+  duration_ms: 0.294131
+  type: 'test'
+  ...
+# Subtest: T-05: per-item cap – eligible capped at paidCents; no row mislabelled Duplicate
+ok 71 - T-05: per-item cap – eligible capped at paidCents; no row mislabelled Duplicate
+  ---
+  duration_ms: 0.226573
+  type: 'test'
+  ...
+# Subtest: T-05b: different item caps enforced independently
+ok 72 - T-05b: different item caps enforced independently
+  ---
+  duration_ms: 0.582466
+  type: 'test'
+  ...
+# Subtest: T-06: invalid amountCents variants → Needs evidence
+ok 73 - T-06: invalid amountCents variants → Needs evidence
+  ---
+  duration_ms: 0.693594
+  type: 'test'
+  ...
+# Subtest: T-07: missing required fields → Needs evidence
+ok 74 - T-07: missing required fields → Needs evidence
+  ---
+  duration_ms: 1.181441
+  type: 'test'
+  ...
+# Subtest: T-08: unknown itemId → Needs evidence
+ok 75 - T-08: unknown itemId → Needs evidence
+  ---
+  duration_ms: 0.130807
+  type: 'test'
+  ...
+# Subtest: T-09: held item does not block sibling valid item
+ok 76 - T-09: held item does not block sibling valid item
+  ---
+  duration_ms: 0.112792
+  type: 'test'
+  ...
+# Subtest: T-10: reconcile does not mutate its input
+ok 77 - T-10: reconcile does not mutate its input
+  ---
+  duration_ms: 0.178882
+  type: 'test'
+  ...
+# Subtest: T-11: identical inputs produce identical outputs on repeated calls
+ok 78 - T-11: identical inputs produce identical outputs on repeated calls
+  ---
+  duration_ms: 0.205237
+  type: 'test'
+  ...
+# Subtest: T-13: aggregate status is Needs evidence if any row is; Verified otherwise
+ok 79 - T-13: aggregate status is Needs evidence if any row is; Verified otherwise
+  ---
+  duration_ms: 0.128676
+  type: 'test'
+  ...
+# Subtest: T-14: same timestamp, different IDs → not duplicates
+ok 80 - T-14: same timestamp, different IDs → not duplicates
+  ---
+  duration_ms: 0.124067
+  type: 'test'
+  ...
+# Subtest: T-15: same amountCents, different IDs → not duplicates
+ok 81 - T-15: same amountCents, different IDs → not duplicates
+  ---
+  duration_ms: 0.110626
+  type: 'test'
+  ...
+# Subtest: T-16: rows sorted timestamp ASC then id ASC
+ok 82 - T-16: rows sorted timestamp ASC then id ASC
+  ---
+  duration_ms: 0.102238
+  type: 'test'
+  ...
+# Subtest: T-17: malformed paidCents on item makes all events for that item Needs evidence
+ok 83 - T-17: malformed paidCents on item makes all events for that item Needs evidence
+  ---
+  duration_ms: 0.145777
+  type: 'test'
+  ...
+# Subtest: Accounting identity holds across a mixed fixture
+ok 84 - Accounting identity holds across a mixed fixture
+  ---
+  duration_ms: 0.155857
+  type: 'test'
+  ...
+1..84
+# tests 84
+# suites 0
+# pass 82
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 117.009331

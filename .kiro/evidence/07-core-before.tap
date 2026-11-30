@@ -1,0 +1,128 @@
+TAP version 13
+# Subtest: V2 review: full 16-place fraction keeps chronological order in both permutations
+ok 1 - V2 review: full 16-place fraction keeps chronological order in both permutations
+  ---
+  duration_ms: 1.945204
+  type: 'test'
+  ...
+# Subtest: V2 review: pre-epoch full fraction keeps chronological order in both permutations
+ok 2 - V2 review: pre-epoch full fraction keeps chronological order in both permutations
+  ---
+  duration_ms: 0.330934
+  type: 'test'
+  ...
+# Subtest: V2 review: equivalent offset with 24-place fraction keeps chronological order in both permutations
+ok 3 - V2 review: equivalent offset with 24-place fraction keeps chronological order in both permutations
+  ---
+  duration_ms: 0.260503
+  type: 'test'
+  ...
+# Subtest: V2 review: equivalent UTC instants with same ID use deterministic timestamp-text tie break
+not ok 4 - V2 review: equivalent UTC instants with same ID use deterministic timestamp-text tie break
+  ---
+  duration_ms: 2.263288
+  type: 'test'
+  location: './tests/reconcile-v2-review.test.js:20:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Equal instants with different raw timestamp strings must not retain input-order dependent rows; add a final timestamp-text tie break.
+    + actual - expected
+    ... Skipped lines
+    
+      {
+        capReductionCents: 0,
+        duplicateCents: 0,
+        grossCents: 40,
+        heldCents: 40,
+    ...
+            status: 'Needs evidence',
+    +       timestamp: '2026-10-31T10:00:00.1Z'
+    -       timestamp: '2026-10-31T12:00:00.100+02:00'
+          },
+          {
+            amountCents: 20,
+            eligibleCents: 0,
+            id: 'EX',
+    ...
+            status: 'Needs evidence',
+    +       timestamp: '2026-10-31T12:00:00.100+02:00'
+    -       timestamp: '2026-10-31T10:00:00.1Z'
+          }
+        ],
+        status: 'Needs evidence',
+        totalCents: 0
+      }
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    status: 'Needs evidence'
+    totalCents: 0
+    grossCents: 40
+    duplicateCents: 0
+    heldCents: 40
+    capReductionCents: 0
+    rows:
+      0:
+        id: 'EX'
+        itemId: 'I'
+        amountCents: 20
+        packageId: 'P'
+        timestamp: '2026-10-31T12:00:00.100+02:00'
+        status: 'Needs evidence'
+        eligibleCents: 0
+        reason: 'Conflicting payloads for event ID EX'
+      1:
+        id: 'EX'
+        itemId: 'I'
+        amountCents: 20
+        packageId: 'P'
+        timestamp: '2026-10-31T10:00:00.1Z'
+        status: 'Needs evidence'
+        eligibleCents: 0
+        reason: 'Conflicting payloads for event ID EX'
+  actual:
+    status: 'Needs evidence'
+    totalCents: 0
+    grossCents: 40
+    duplicateCents: 0
+    heldCents: 40
+    capReductionCents: 0
+    rows:
+      0:
+        id: 'EX'
+        itemId: 'I'
+        amountCents: 20
+        packageId: 'P'
+        timestamp: '2026-10-31T10:00:00.1Z'
+        status: 'Needs evidence'
+        eligibleCents: 0
+        reason: 'Conflicting payloads for event ID EX'
+      1:
+        id: 'EX'
+        itemId: 'I'
+        amountCents: 20
+        packageId: 'P'
+        timestamp: '2026-10-31T12:00:00.100+02:00'
+        status: 'Needs evidence'
+        eligibleCents: 0
+        reason: 'Conflicting payloads for event ID EX'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (./tests/reconcile-v2-review.test.js:27:9)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 3
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 71.648891

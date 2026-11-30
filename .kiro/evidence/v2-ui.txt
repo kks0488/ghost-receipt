@@ -1,0 +1,2 @@
+PASS: 110 UI assertions; file:// offline; sealed case 01 neutral; ghost-row click paired reveal; excluded/preserved linkage; conflict both packages + A-01; 4-case layout fits 1440×1024 and 1920×1080 without scroll; mobile no horizontal overflow; keyboard I/R/X; reset/case-switch reseal; reduced motion; Quiet view; zero page errors; zero external requests.
+Screenshots: 00-sealed.png 01-paired.png 01-duplicate.png 02-verified.png 03-needs-evidence.png 04-conflict-hold.png

@@ -1,0 +1,12 @@
+{
+  "name": "ghost-receipt",
+  "version": "1.0.0",
+  "description": "Ghost Receipt – Kiroween 2026 fictional refund reconciliation tool. SAMPLE DATA only.",
+  "private": true,
+  "scripts": {
+    "test": "node --test tests/*.test.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

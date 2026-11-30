@@ -1,0 +1,109 @@
+TAP version 13
+# Subtest: T5-01: sub-millisecond fractions must determine order (later fraction sorts after)
+not ok 1 - T5-01: sub-millisecond fractions must determine order (later fraction sorts after)
+  ---
+  duration_ms: 4.888861
+  type: 'test'
+  location: './tests/reconcile-time5.test.js:46:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    E-FRAC-B (.0000) must sort before E-FRAC-A (.0001) regardless of input order
+    + actual - expected
+    
+      [
+    +   'E-FRAC-A',
+        'E-FRAC-B',
+    -   'E-FRAC-A'
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 'E-FRAC-B'
+    1: 'E-FRAC-A'
+  actual:
+    0: 'E-FRAC-A'
+    1: 'E-FRAC-B'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (./tests/reconcile-time5.test.js:53:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: T5-02: trailing zeros on fractions are equivalent instants (tie → id sort)
+ok 2 - T5-02: trailing zeros on fractions are equivalent instants (tie → id sort)
+  ---
+  duration_ms: 2.574058
+  type: 'test'
+  ...
+# Subtest: T5-03: equivalent instants across timezone offsets sort by id
+ok 3 - T5-03: equivalent instants across timezone offsets sort by id
+  ---
+  duration_ms: 0.832606
+  type: 'test'
+  ...
+# Subtest: T5-04: offset crossing midnight places event at correct UTC position
+ok 4 - T5-04: offset crossing midnight places event at correct UTC position
+  ---
+  duration_ms: 0.509591
+  type: 'test'
+  ...
+# Subtest: T5-05: offsets crossing a second boundary sort correctly
+ok 5 - T5-05: offsets crossing a second boundary sort correctly
+  ---
+  duration_ms: 0.303457
+  type: 'test'
+  ...
+# Subtest: T5-06: same-millisecond events with reverse-alphabetic IDs sort by id asc
+ok 6 - T5-06: same-millisecond events with reverse-alphabetic IDs sort by id asc
+  ---
+  duration_ms: 0.275338
+  type: 'test'
+  ...
+# Subtest: T5-07: mixed fractional precision where first 3 digits tie (sub-ms ordering)
+ok 7 - T5-07: mixed fractional precision where first 3 digits tie (sub-ms ordering)
+  ---
+  duration_ms: 0.404709
+  type: 'test'
+  ...
+# Subtest: T5-08: sub-ms distinction preserved for non-Z offsets
+ok 8 - T5-08: sub-ms distinction preserved for non-Z offsets
+  ---
+  duration_ms: 0.264357
+  type: 'test'
+  ...
+# Subtest: T5-09: 4-event distinct-instant sort is permutation-invariant
+ok 9 - T5-09: 4-event distinct-instant sort is permutation-invariant
+  ---
+  duration_ms: 2.654844
+  type: 'test'
+  ...
+# Subtest: T5-10: sub-ms equivalent instants across timezones tie and fall back to id
+ok 10 - T5-10: sub-ms equivalent instants across timezones tie and fall back to id
+  ---
+  duration_ms: 0.734151
+  type: 'test'
+  ...
+# Subtest: T5-11: mixed precision with offset crossing day boundary
+ok 11 - T5-11: mixed precision with offset crossing day boundary
+  ---
+  duration_ms: 0.379729
+  type: 'test'
+  ...
+# Subtest: T5-12: mixed-instant permutation invariance with sub-ms tie group
+ok 12 - T5-12: mixed-instant permutation invariance with sub-ms tie group
+  ---
+  duration_ms: 1.029361
+  type: 'test'
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 11
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 96.503241

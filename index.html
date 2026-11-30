@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Trace the ghost in a refund. An offline, fictional return-evidence workbench.">
+<title>Ghost Receipt — The refund evidence room</title>
+<link rel="stylesheet" href="styles.css">
+<script defer src="src/reconcile.js"></script><script defer src="src/samples.js"></script><script defer src="src/app.js"></script>
+</head>
+<body>
+<svg class="svg-defs" aria-hidden="true"><defs><symbol id="ghost" viewBox="0 0 48 52"><path d="M8 45V23a16 16 0 0 1 32 0v22l-8-5-8 5-8-5-8 5Z" fill="currentColor"/><ellipse cx="19" cy="23" rx="2.5" ry="4" fill="#18151f"/><ellipse cx="30" cy="23" rx="2.5" ry="4" fill="#18151f"/></symbol></defs></svg>
+<header class="topbar"><a href="./index.html" class="brand"><svg aria-hidden="true"><use href="#ghost"/></svg><span>ghost receipt<span class="brand-period">.</span></span></a><div class="room-label">THE REFUND EVIDENCE ROOM</div><div class="top-right"><span class="sample-label">sample data</span><button id="quiet" class="text-button" aria-pressed="false">Quiet view</button></div></header>
+<main>
+<section class="intro"><div><div class="eyebrow"><span class="tiny-line"></span> NOTHING LEAVES THIS ROOM</div><h1>Some refunds come back <em>twice.</em></h1><p>Follow the evidence. Find the ghost. Keep the refund that belongs.</p></div><div class="intro-note"><span class="moon" aria-hidden="true">◒</span><span>A little haunted.<br>A lot more certain.</span></div></section>
+<div class="workbench">
+<aside class="casebook" aria-label="Sample cases"><div class="section-label">THE CASEBOOK <span>04</span></div><p class="muted case-hint">Four returns. Different truths.</p><div class="case-list" role="group" aria-label="Choose a case">
+<button class="case active" data-case="duplicate" aria-pressed="true"><span class="case-number">01 / ARRIVALS</span><strong>The returning ghost</strong><span>Two arrivals. Start with the evidence.</span><span class="case-tag case-tag--pending">Review pending</span></button>
+<button class="case" data-case="legitimate" aria-pressed="false"><span class="case-number">02 / SAME TIME</span><strong>A perfectly normal pair</strong><span>Two items. Both belong.</span><span class="case-tag">Verified</span></button>
+<button class="case" data-case="mismatch" aria-pressed="false"><span class="case-number">03 / MISSING LINK</span><strong>The wrong parcel</strong><span>The package tells another story.</span><span class="case-tag">Needs evidence</span></button>
+<button class="case" data-case="conflict" aria-pressed="false"><span class="case-number">04 / CONFLICT</span><strong>One ID. Two stories.</strong><span>Same arrival. Different packages.</span><span class="case-tag">Needs evidence</span></button>
+</div><div class="casebook-bottom"><svg aria-hidden="true"><use href="#ghost"/></svg><p>A repeated timestamp isn't proof.<br>A matching record is.</p></div></aside>
+<section class="investigation" aria-labelledby="case-title"><div class="case-heading"><div><div class="eyebrow" id="case-ref">CASE 01 · ORDER GR-1042</div><h2 id="case-title">The returning ghost</h2></div><span class="state-chip" id="case-state">Review pending</span></div>
+<div class="amounts"><div><span>ARRIVAL TOTAL</span><strong id="gross">$84.00</strong><small>Before evidence checks</small></div><span class="amount-divider" aria-hidden="true">/</span><div class="result-amount"><span>ELIGIBLE PREVIEW</span><strong id="eligible">—</strong><small id="amount-caption">Inspect before recalculating</small></div></div>
+<div class="order-line"><span id="order-info">Original payment · $42.00</span><span>USD · fictional order</span></div>
+<div class="timeline-heading"><h3>Follow the paper trail</h3><span id="record-count">3 records</span></div>
+<div class="timeline" id="timeline" aria-label="Chronological order and return records"></div>
+<div class="verdict" id="verdict" role="status" aria-live="polite"><span class="verdict-symbol" aria-hidden="true">?</span><div><strong>Something looks familiar.</strong><p>Inspect the matching records before changing the preview.</p></div></div>
+<div class="actions"><button id="inspect" class="button secondary"><span>1</span> Inspect evidence <kbd>I</kbd></button><button id="recalculate" class="button primary" disabled><span>2</span> Recalculate <kbd>R</kbd></button><button id="reset" class="reset-button">Reset <kbd>X</kbd></button></div>
+<div class="preview-note">Preview only. No refund is issued. Original records stay intact.</div>
+</section>
+<aside class="evidence" aria-labelledby="evidence-title"><div class="section-label">UNDER THE SHEET <span aria-hidden="true">⌕</span></div><h2 id="evidence-title">Every ghost has a source.</h2><p id="evidence-intro" class="muted">Inspect a return to see what the records actually agree on.</p><div id="evidence-body" class="evidence-body"><div class="sealed"><svg aria-hidden="true"><use href="#ghost"/></svg><strong>Evidence is waiting.</strong><span>Start with Inspect evidence.</span></div></div><div class="rules"><div class="section-label">THREE RULES. NO GUESSWORK.</div><p><b>01</b><span>Exact replay? Count it once.</span></p><p><b>02</b><span>Same ID, different contents? Hold it.</span></p><p><b>03</b><span>Never exceed an item's payment.</span></p></div></aside>
+</div>
+<footer><span><span class="footer-mark">✦</span> A ghost story with a paper trail.</span><span>Costume Contest · Kiroween 2026 <span class="footer-sep">/</span> Built with Kiro</span><span>Keyboard: <kbd>I</kbd> inspect <kbd>R</kbd> recalculate <kbd>X</kbd> reset</span></footer>
+</main>
+<noscript>This workbench needs JavaScript enabled. All four cases use fictional sample data.</noscript>
+</body></html>

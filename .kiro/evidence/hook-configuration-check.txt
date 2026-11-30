@@ -1,0 +1,2 @@
+PASS: JSON parsed; one PostFileSave rule; matcher covers src/tests JS; command is npm test.
+Automatic hook triggering: NOT OBSERVED; shell test runs do not establish automatic triggering.

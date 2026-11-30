@@ -1,0 +1,512 @@
+
+> ghost-receipt@1.0.0 test
+> node --test tests/*.test.js
+
+TAP version 13
+# Subtest: A-01: conflict group must include pre-invalid variant (pkg mismatch)
+not ok 1 - A-01: conflict group must include pre-invalid variant (pkg mismatch)
+  ---
+  duration_ms: 2.455032
+  type: 'test'
+  location: './tests/reconcile-adversarial.test.js:42:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    conflicting group including pre-invalid variant must hold all amounts
+    
+    2000 !== 0
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 0
+  actual: 2000
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (./tests/reconcile-adversarial.test.js:56:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: A-01b: conflict group includes pre-invalid variant (bad amountCents)
+not ok 2 - A-01b: conflict group includes pre-invalid variant (bad amountCents)
+  ---
+  duration_ms: 0.354936
+  type: 'test'
+  location: './tests/reconcile-adversarial.test.js:66:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    conflicting group with bad amountCents variant must hold all amounts
+    
+    2000 !== 0
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 0
+  actual: 2000
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (./tests/reconcile-adversarial.test.js:81:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: A-01c: sibling item is still eligible when different-ID conflict is held
+not ok 3 - A-01c: sibling item is still eligible when different-ID conflict is held
+  ---
+  duration_ms: 0.352084
+  type: 'test'
+  location: './tests/reconcile-adversarial.test.js:90:1'
+  failureType: 'testCodeFailure'
+  error: 'EX rows must be held'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (./tests/reconcile-adversarial.test.js:109:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: A-02a: reconcile(null) must not throw; returns Needs evidence
+not ok 4 - A-02a: reconcile(null) must not throw; returns Needs evidence
+  ---
+  duration_ms: 0.363369
+  type: 'test'
+  location: './tests/reconcile-adversarial.test.js:116:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Got unwanted exception: reconcile(null) must not throw
+    Actual message: "Cannot read properties of null (reading 'order')"
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  actual:
+  error: "Cannot read properties of null (reading 'order')"
+  name: 'TypeError'
+  stack: |-
+    reconcile (./src/reconcile.js:62:24)
+    ./tests/reconcile-adversarial.test.js:118:40
+    getActual (node:assert:609:5)
+    Function.doesNotThrow (node:assert:777:32)
+    TestContext.<anonymous> (./tests/reconcile-adversarial.test.js:118:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+  operator: 'doesNotThrow'
+  stack: |-
+    TestContext.<anonymous> (./tests/reconcile-adversarial.test.js:118:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: A-02b: reconcile(undefined) must not throw; returns Needs evidence
+not ok 5 - A-02b: reconcile(undefined) must not throw; returns Needs evidence
+  ---
+  duration_ms: 0.277809
+  type: 'test'
+  location: './tests/reconcile-adversarial.test.js:126:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Got unwanted exception: reconcile(undefined) must not throw
+    Actual message: "Cannot read properties of undefined (reading 'order')"
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  actual:
+  error: "Cannot read properties of undefined (reading 'order')"
+  name: 'TypeError'
+  stack: |-
+    reconcile (./src/reconcile.js:62:24)
+    ./tests/reconcile-adversarial.test.js:128:40
+    getActual (node:assert:609:5)
+    Function.doesNotThrow (node:assert:777:32)
+    TestContext.<anonymous> (./tests/reconcile-adversarial.test.js:128:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+  operator: 'doesNotThrow'
+  stack: |-
+    TestContext.<anonymous> (./tests/reconcile-adversarial.test.js:128:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: A-02c: reconcile({}) must not throw; returns Needs evidence or Verified zero
+ok 6 - A-02c: reconcile({}) must not throw; returns Needs evidence or Verified zero
+  ---
+  duration_ms: 0.191389
+  type: 'test'
+  ...
+# Subtest: A-02d: null event in events array must not throw; treated as Needs evidence row
+not ok 7 - A-02d: null event in events array must not throw; treated as Needs evidence row
+  ---
+  duration_ms: 0.337692
+  type: 'test'
+  location: './tests/reconcile-adversarial.test.js:142:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Got unwanted exception: null event must not throw
+    Actual message: "Cannot read properties of null (reading 'id')"
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  actual:
+  error: "Cannot read properties of null (reading 'id')"
+  name: 'TypeError'
+  stack: |-
+    reconcile (./src/reconcile.js:88:23)
+    ./tests/reconcile-adversarial.test.js:150:14
+    getActual (node:assert:609:5)
+    Function.doesNotThrow (node:assert:777:32)
+    TestContext.<anonymous> (./tests/reconcile-adversarial.test.js:149:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+  operator: 'doesNotThrow'
+  stack: |-
+    TestContext.<anonymous> (./tests/reconcile-adversarial.test.js:149:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: A-02e: null order must not throw; returns Needs evidence
+ok 8 - A-02e: null order must not throw; returns Needs evidence
+  ---
+  duration_ms: 0.15241
+  type: 'test'
+  ...
+# Subtest: A-02f: explicit valid order + events:[] returns Verified with zero totals
+ok 9 - A-02f: explicit valid order + events:[] returns Verified with zero totals
+  ---
+  duration_ms: 0.306333
+  type: 'test'
+  ...
+# Subtest: A-03a: item with id "__proto__" must not corrupt the prototype
+ok 10 - A-03a: item with id "__proto__" must not corrupt the prototype
+  ---
+  duration_ms: 0.369056
+  type: 'test'
+  ...
+# Subtest: A-03b: item with id "hasOwnProperty" must not break lookups
+not ok 11 - A-03b: item with id "hasOwnProperty" must not break lookups
+  ---
+  duration_ms: 0.354858
+  type: 'test'
+  location: './tests/reconcile-adversarial.test.js:212:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Got unwanted exception.
+    Actual message: "itemMap.hasOwnProperty is not a function"
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  actual:
+  error: 'itemMap.hasOwnProperty is not a function'
+  name: 'TypeError'
+  stack: |-
+    reconcile (./src/reconcile.js:113:20)
+    ./tests/reconcile-adversarial.test.js:224:40
+    getActual (node:assert:609:5)
+    Function.doesNotThrow (node:assert:777:32)
+    TestContext.<anonymous> (./tests/reconcile-adversarial.test.js:224:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+  operator: 'doesNotThrow'
+  stack: |-
+    TestContext.<anonymous> (./tests/reconcile-adversarial.test.js:224:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: A-04a: event id of 0 (number) must be treated as invalid/held
+ok 12 - A-04a: event id of 0 (number) must be treated as invalid/held
+  ---
+  duration_ms: 0.167741
+  type: 'test'
+  ...
+# Subtest: A-04b: whitespace-only timestamp must be treated as invalid
+ok 13 - A-04b: whitespace-only timestamp must be treated as invalid
+  ---
+  duration_ms: 0.132417
+  type: 'test'
+  ...
+# Subtest: A-05: duplicate item IDs in order.items — behaviour must be safe
+ok 14 - A-05: duplicate item IDs in order.items — behaviour must be safe
+  ---
+  duration_ms: 0.210012
+  type: 'test'
+  ...
+# Subtest: A-06: many large-amount events must not produce non-safe-integer aggregates
+not ok 15 - A-06: many large-amount events must not produce non-safe-integer aggregates
+  ---
+  duration_ms: 0.472615
+  type: 'test'
+  location: './tests/reconcile-adversarial.test.js:303:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    unsafe aggregate grossCents must trigger Needs evidence, not Verified
+    + actual - expected
+    
+    + 'Verified'
+    - 'Needs evidence'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'Needs evidence'
+  actual: 'Verified'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (./tests/reconcile-adversarial.test.js:338:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: A-06b: single event at MAX_SAFE_INTEGER amount processes correctly
+ok 16 - A-06b: single event at MAX_SAFE_INTEGER amount processes correctly
+  ---
+  duration_ms: 0.117675
+  type: 'test'
+  ...
+# Subtest: A-07a: cap eligible amounts are deterministic regardless of arrival order
+ok 17 - A-07a: cap eligible amounts are deterministic regardless of arrival order
+  ---
+  duration_ms: 0.467398
+  type: 'test'
+  ...
+# Subtest: A-07b: eligibleCents is present on every row
+not ok 18 - A-07b: eligibleCents is present on every row
+  ---
+  duration_ms: 0.499409
+  type: 'test'
+  location: './tests/reconcile-adversarial.test.js:403:1'
+  failureType: 'testCodeFailure'
+  error: 'Row E1 must have eligibleCents property'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (./tests/reconcile-adversarial.test.js:418:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: A-08a: missing order field returns Needs evidence with zero eligible
+ok 19 - A-08a: missing order field returns Needs evidence with zero eligible
+  ---
+  duration_ms: 0.208502
+  type: 'test'
+  ...
+# Subtest: A-08b: missing events field returns Verified with zero totals
+ok 20 - A-08b: missing events field returns Verified with zero totals
+  ---
+  duration_ms: 0.158174
+  type: 'test'
+  ...
+# Subtest: A-09: valid exact-replay and held event for same item are independent
+ok 21 - A-09: valid exact-replay and held event for same item are independent
+  ---
+  duration_ms: 0.655747
+  type: 'test'
+  ...
+# Subtest: A-10: conflict where only itemId differs within same event ID
+ok 22 - A-10: conflict where only itemId differs within same event ID
+  ---
+  duration_ms: 0.150966
+  type: 'test'
+  ...
+# Subtest: A-11: invalid amountCents never produces NaN/Infinity in aggregates
+not ok 23 - A-11: invalid amountCents never produces NaN/Infinity in aggregates
+  ---
+  duration_ms: 0.195729
+  type: 'test'
+  location: './tests/reconcile-adversarial.test.js:500:1'
+  failureType: 'testCodeFailure'
+  error: 'amountCents=NaN: grossCents must be finite, got NaN'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (./tests/reconcile-adversarial.test.js:511:14)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: A-12: conflict where only timestamp differs within same event ID
+ok 24 - A-12: conflict where only timestamp differs within same event ID
+  ---
+  duration_ms: 0.109823
+  type: 'test'
+  ...
+# Subtest: T-01: exact replay – second arrival is Duplicate; totalCents = 4200
+ok 25 - T-01: exact replay – second arrival is Duplicate; totalCents = 4200
+  ---
+  duration_ms: 3.040629
+  type: 'test'
+  ...
+# Subtest: T-01b: replay – payload field order does not affect Duplicate detection
+ok 26 - T-01b: replay – payload field order does not affect Duplicate detection
+  ---
+  duration_ms: 0.200938
+  type: 'test'
+  ...
+# Subtest: T-01c: replay multiplicity – only first counts; rest are Duplicate
+ok 27 - T-01c: replay multiplicity – only first counts; rest are Duplicate
+  ---
+  duration_ms: 0.521154
+  type: 'test'
+  ...
+# Subtest: T-02: same timestamp, distinct IDs → both Verified; totalCents = 6000
+ok 28 - T-02: same timestamp, distinct IDs → both Verified; totalCents = 6000
+  ---
+  duration_ms: 0.217025
+  type: 'test'
+  ...
+# Subtest: T-03: package mismatch → Needs evidence; totalCents = 0
+ok 29 - T-03: package mismatch → Needs evidence; totalCents = 0
+  ---
+  duration_ms: 0.20668
+  type: 'test'
+  ...
+# Subtest: T-04: conflicting payloads → entire ID group is Needs evidence
+ok 30 - T-04: conflicting payloads → entire ID group is Needs evidence
+  ---
+  duration_ms: 0.226756
+  type: 'test'
+  ...
+# Subtest: T-04b: conflicting IDs in both arrival orders still hold
+ok 31 - T-04b: conflicting IDs in both arrival orders still hold
+  ---
+  duration_ms: 0.240793
+  type: 'test'
+  ...
+# Subtest: T-05: per-item cap – eligible capped at paidCents; no row mislabelled Duplicate
+ok 32 - T-05: per-item cap – eligible capped at paidCents; no row mislabelled Duplicate
+  ---
+  duration_ms: 0.246072
+  type: 'test'
+  ...
+# Subtest: T-05b: different item caps enforced independently
+ok 33 - T-05b: different item caps enforced independently
+  ---
+  duration_ms: 0.453725
+  type: 'test'
+  ...
+# Subtest: T-06: invalid amountCents variants → Needs evidence
+ok 34 - T-06: invalid amountCents variants → Needs evidence
+  ---
+  duration_ms: 0.494215
+  type: 'test'
+  ...
+# Subtest: T-07: missing required fields → Needs evidence
+ok 35 - T-07: missing required fields → Needs evidence
+  ---
+  duration_ms: 0.353046
+  type: 'test'
+  ...
+# Subtest: T-08: unknown itemId → Needs evidence
+ok 36 - T-08: unknown itemId → Needs evidence
+  ---
+  duration_ms: 0.19255
+  type: 'test'
+  ...
+# Subtest: T-09: held item does not block sibling valid item
+ok 37 - T-09: held item does not block sibling valid item
+  ---
+  duration_ms: 0.192185
+  type: 'test'
+  ...
+# Subtest: T-10: reconcile does not mutate its input
+ok 38 - T-10: reconcile does not mutate its input
+  ---
+  duration_ms: 0.263233
+  type: 'test'
+  ...
+# Subtest: T-11: identical inputs produce identical outputs on repeated calls
+ok 39 - T-11: identical inputs produce identical outputs on repeated calls
+  ---
+  duration_ms: 0.33092
+  type: 'test'
+  ...
+# Subtest: T-13: aggregate status is Needs evidence if any row is; Verified otherwise
+ok 40 - T-13: aggregate status is Needs evidence if any row is; Verified otherwise
+  ---
+  duration_ms: 1.14339
+  type: 'test'
+  ...
+# Subtest: T-14: same timestamp, different IDs → not duplicates
+ok 41 - T-14: same timestamp, different IDs → not duplicates
+  ---
+  duration_ms: 0.185214
+  type: 'test'
+  ...
+# Subtest: T-15: same amountCents, different IDs → not duplicates
+ok 42 - T-15: same amountCents, different IDs → not duplicates
+  ---
+  duration_ms: 0.14251
+  type: 'test'
+  ...
+# Subtest: T-16: rows sorted timestamp ASC then id ASC
+ok 43 - T-16: rows sorted timestamp ASC then id ASC
+  ---
+  duration_ms: 0.154873
+  type: 'test'
+  ...
+# Subtest: T-17: malformed paidCents on item makes all events for that item Needs evidence
+ok 44 - T-17: malformed paidCents on item makes all events for that item Needs evidence
+  ---
+  duration_ms: 0.200476
+  type: 'test'
+  ...
+# Subtest: Accounting identity holds across a mixed fixture
+ok 45 - Accounting identity holds across a mixed fixture
+  ---
+  duration_ms: 0.181779
+  type: 'test'
+  ...
+1..45
+# tests 45
+# suites 0
+# pass 35
+# fail 10
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 86.176253

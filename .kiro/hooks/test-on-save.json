@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Run tests on JS file save",
+      "trigger": "PostFileSave",
+      "description": "Run npm test after any JS file in src/ or tests/ is saved.",
+      "matcher": "(src|tests)/.*\\.js$",
+      "action": {
+        "type": "command",
+        "command": "npm test"
+      }
+    }
+  ]
+}

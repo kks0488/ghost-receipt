@@ -1,0 +1,10 @@
+{
+  "savedAt": 8.068687161000001,
+  "doneAt": 8.355082063,
+  "counts": {
+    "tests": 124,
+    "pass": 124,
+    "fail": 0
+  },
+  "recording": "Live monitor of the saved file and resulting test output"
+}

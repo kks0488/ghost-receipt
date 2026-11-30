@@ -1,0 +1,1 @@
+PASS: 59 UI assertions; file:// offline; 3 screenshots at 1440px; keyboard I/R/X; reset/case switching; reduced motion; monochrome; 375px; zero page errors; zero external requests.

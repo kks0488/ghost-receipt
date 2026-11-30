@@ -1,0 +1,1161 @@
+
+> ghost-receipt@1.0.0 test
+> node --test tests/*.test.js
+
+TAP version 13
+# Subtest: A-01: conflict group must include pre-invalid variant (pkg mismatch)
+ok 1 - A-01: conflict group must include pre-invalid variant (pkg mismatch)
+  ---
+  duration_ms: 2.513877
+  type: 'test'
+  ...
+# Subtest: A-01b: conflict group includes pre-invalid variant (bad amountCents)
+ok 2 - A-01b: conflict group includes pre-invalid variant (bad amountCents)
+  ---
+  duration_ms: 0.275565
+  type: 'test'
+  ...
+# Subtest: A-01c: sibling item is still eligible when different-ID conflict is held
+ok 3 - A-01c: sibling item is still eligible when different-ID conflict is held
+  ---
+  duration_ms: 0.339436
+  type: 'test'
+  ...
+# Subtest: A-02a: reconcile(null) must not throw; returns Needs evidence
+ok 4 - A-02a: reconcile(null) must not throw; returns Needs evidence
+  ---
+  duration_ms: 0.279377
+  type: 'test'
+  ...
+# Subtest: A-02b: reconcile(undefined) must not throw; returns Needs evidence
+ok 5 - A-02b: reconcile(undefined) must not throw; returns Needs evidence
+  ---
+  duration_ms: 0.203846
+  type: 'test'
+  ...
+# Subtest: A-02c: reconcile({}) must not throw; returns Needs evidence or Verified zero
+ok 6 - A-02c: reconcile({}) must not throw; returns Needs evidence or Verified zero
+  ---
+  duration_ms: 0.330918
+  type: 'test'
+  ...
+# Subtest: A-02d: null event in events array must not throw; treated as Needs evidence row
+ok 7 - A-02d: null event in events array must not throw; treated as Needs evidence row
+  ---
+  duration_ms: 0.250805
+  type: 'test'
+  ...
+# Subtest: A-02e: null order must not throw; returns Needs evidence
+ok 8 - A-02e: null order must not throw; returns Needs evidence
+  ---
+  duration_ms: 0.235224
+  type: 'test'
+  ...
+# Subtest: A-02f: explicit valid order + events:[] returns Verified with zero totals
+ok 9 - A-02f: explicit valid order + events:[] returns Verified with zero totals
+  ---
+  duration_ms: 0.39549
+  type: 'test'
+  ...
+# Subtest: A-03a: item with id "__proto__" must not corrupt the prototype
+ok 10 - A-03a: item with id "__proto__" must not corrupt the prototype
+  ---
+  duration_ms: 0.591288
+  type: 'test'
+  ...
+# Subtest: A-03b: item with id "hasOwnProperty" must not break lookups
+ok 11 - A-03b: item with id "hasOwnProperty" must not break lookups
+  ---
+  duration_ms: 0.286598
+  type: 'test'
+  ...
+# Subtest: A-04a: event id of 0 (number) must be treated as invalid/held
+ok 12 - A-04a: event id of 0 (number) must be treated as invalid/held
+  ---
+  duration_ms: 0.238043
+  type: 'test'
+  ...
+# Subtest: A-04b: whitespace-only timestamp must be treated as invalid
+ok 13 - A-04b: whitespace-only timestamp must be treated as invalid
+  ---
+  duration_ms: 0.130983
+  type: 'test'
+  ...
+# Subtest: A-05: duplicate item IDs in order.items — behaviour must be safe
+ok 14 - A-05: duplicate item IDs in order.items — behaviour must be safe
+  ---
+  duration_ms: 0.874812
+  type: 'test'
+  ...
+# Subtest: A-06: many large-amount events must not produce non-safe-integer aggregates
+ok 15 - A-06: many large-amount events must not produce non-safe-integer aggregates
+  ---
+  duration_ms: 0.183793
+  type: 'test'
+  ...
+# Subtest: A-06b: single event at MAX_SAFE_INTEGER amount processes correctly
+ok 16 - A-06b: single event at MAX_SAFE_INTEGER amount processes correctly
+  ---
+  duration_ms: 0.116796
+  type: 'test'
+  ...
+# Subtest: A-07a: cap eligible amounts are deterministic regardless of arrival order
+ok 17 - A-07a: cap eligible amounts are deterministic regardless of arrival order
+  ---
+  duration_ms: 0.205231
+  type: 'test'
+  ...
+# Subtest: A-07b: eligibleCents is present on every row
+ok 18 - A-07b: eligibleCents is present on every row
+  ---
+  duration_ms: 0.224376
+  type: 'test'
+  ...
+# Subtest: A-08a: missing order field returns Needs evidence with zero eligible
+ok 19 - A-08a: missing order field returns Needs evidence with zero eligible
+  ---
+  duration_ms: 0.157293
+  type: 'test'
+  ...
+# Subtest: A-08b: missing events field returns Verified with zero totals
+ok 20 - A-08b: missing events field returns Verified with zero totals
+  ---
+  duration_ms: 0.154917
+  type: 'test'
+  ...
+# Subtest: A-09: valid exact-replay and held event for same item are independent
+ok 21 - A-09: valid exact-replay and held event for same item are independent
+  ---
+  duration_ms: 0.901397
+  type: 'test'
+  ...
+# Subtest: A-10: conflict where only itemId differs within same event ID
+ok 22 - A-10: conflict where only itemId differs within same event ID
+  ---
+  duration_ms: 0.195653
+  type: 'test'
+  ...
+# Subtest: A-11: invalid amountCents never produces NaN/Infinity in aggregates
+ok 23 - A-11: invalid amountCents never produces NaN/Infinity in aggregates
+  ---
+  duration_ms: 0.425467
+  type: 'test'
+  ...
+# Subtest: A-12: conflict where only timestamp differs within same event ID
+ok 24 - A-12: conflict where only timestamp differs within same event ID
+  ---
+  duration_ms: 0.172061
+  type: 'test'
+  ...
+# Subtest: B-01a: reconcile({}) → Needs evidence, totalCents=0, non-empty errors
+not ok 25 - B-01a: reconcile({}) → Needs evidence, totalCents=0, non-empty errors
+  ---
+  duration_ms: 2.107292
+  type: 'test'
+  location: './tests/reconcile-turn4.test.js:56:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    B-01a reconcile({}): status must be Needs evidence
+    + actual - expected
+    
+    + 'Verified'
+    - 'Needs evidence'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'Needs evidence'
+  actual: 'Verified'
+  operator: 'strictEqual'
+  stack: |-
+    assertNeedsEvidence (./tests/reconcile-turn4.test.js:30:10)
+    TestContext.<anonymous> (./tests/reconcile-turn4.test.js:58:3)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: B-01b: reconcile({order:validOrder}) missing events key → Needs evidence
+not ok 26 - B-01b: reconcile({order:validOrder}) missing events key → Needs evidence
+  ---
+  duration_ms: 0.296236
+  type: 'test'
+  location: './tests/reconcile-turn4.test.js:62:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    B-01b missing events: status must be Needs evidence
+    + actual - expected
+    
+    + 'Verified'
+    - 'Needs evidence'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'Needs evidence'
+  actual: 'Verified'
+  operator: 'strictEqual'
+  stack: |-
+    assertNeedsEvidence (./tests/reconcile-turn4.test.js:30:10)
+    TestContext.<anonymous> (./tests/reconcile-turn4.test.js:66:3)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: B-01c: reconcile({events:[]}) missing order key → Needs evidence
+not ok 27 - B-01c: reconcile({events:[]}) missing order key → Needs evidence
+  ---
+  duration_ms: 0.218234
+  type: 'test'
+  location: './tests/reconcile-turn4.test.js:70:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    B-01c missing order: status must be Needs evidence
+    + actual - expected
+    
+    + 'Verified'
+    - 'Needs evidence'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'Needs evidence'
+  actual: 'Verified'
+  operator: 'strictEqual'
+  stack: |-
+    assertNeedsEvidence (./tests/reconcile-turn4.test.js:30:10)
+    TestContext.<anonymous> (./tests/reconcile-turn4.test.js:72:3)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: B-01d: reconcile({events:[validEv]}) missing order key → Needs evidence
+not ok 28 - B-01d: reconcile({events:[validEv]}) missing order key → Needs evidence
+  ---
+  duration_ms: 0.348596
+  type: 'test'
+  location: './tests/reconcile-turn4.test.js:76:1'
+  failureType: 'testCodeFailure'
+  error: 'B-01d missing order with event: must have non-empty errors array'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    assertNeedsEvidence (./tests/reconcile-turn4.test.js:32:10)
+    TestContext.<anonymous> (./tests/reconcile-turn4.test.js:81:3)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: B-01e: order is non-object (string) → Needs evidence
+not ok 29 - B-01e: order is non-object (string) → Needs evidence
+  ---
+  duration_ms: 0.187504
+  type: 'test'
+  location: './tests/reconcile-turn4.test.js:85:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    B-01e order is string: status must be Needs evidence
+    + actual - expected
+    
+    + 'Verified'
+    - 'Needs evidence'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'Needs evidence'
+  actual: 'Verified'
+  operator: 'strictEqual'
+  stack: |-
+    assertNeedsEvidence (./tests/reconcile-turn4.test.js:30:10)
+    TestContext.<anonymous> (./tests/reconcile-turn4.test.js:88:3)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: B-01f: order is a number → Needs evidence
+not ok 30 - B-01f: order is a number → Needs evidence
+  ---
+  duration_ms: 0.199189
+  type: 'test'
+  location: './tests/reconcile-turn4.test.js:92:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    B-01f order is number: status must be Needs evidence
+    + actual - expected
+    
+    + 'Verified'
+    - 'Needs evidence'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'Needs evidence'
+  actual: 'Verified'
+  operator: 'strictEqual'
+  stack: |-
+    assertNeedsEvidence (./tests/reconcile-turn4.test.js:30:10)
+    TestContext.<anonymous> (./tests/reconcile-turn4.test.js:94:3)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: B-01g: events is non-array (object) → Needs evidence
+not ok 31 - B-01g: events is non-array (object) → Needs evidence
+  ---
+  duration_ms: 0.33594
+  type: 'test'
+  location: './tests/reconcile-turn4.test.js:98:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    B-01g events is plain object: status must be Needs evidence
+    + actual - expected
+    
+    + 'Verified'
+    - 'Needs evidence'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'Needs evidence'
+  actual: 'Verified'
+  operator: 'strictEqual'
+  stack: |-
+    assertNeedsEvidence (./tests/reconcile-turn4.test.js:30:10)
+    TestContext.<anonymous> (./tests/reconcile-turn4.test.js:102:3)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: B-01h: events is a string → Needs evidence
+not ok 32 - B-01h: events is a string → Needs evidence
+  ---
+  duration_ms: 0.285727
+  type: 'test'
+  location: './tests/reconcile-turn4.test.js:106:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    B-01h events is string: status must be Needs evidence
+    + actual - expected
+    
+    + 'Verified'
+    - 'Needs evidence'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'Needs evidence'
+  actual: 'Verified'
+  operator: 'strictEqual'
+  stack: |-
+    assertNeedsEvidence (./tests/reconcile-turn4.test.js:30:10)
+    TestContext.<anonymous> (./tests/reconcile-turn4.test.js:110:3)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: B-01i: order.id missing → Needs evidence
+not ok 33 - B-01i: order.id missing → Needs evidence
+  ---
+  duration_ms: 0.526648
+  type: 'test'
+  location: './tests/reconcile-turn4.test.js:114:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    B-01i order.id missing: status must be Needs evidence
+    + actual - expected
+    
+    + 'Verified'
+    - 'Needs evidence'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'Needs evidence'
+  actual: 'Verified'
+  operator: 'strictEqual'
+  stack: |-
+    assertNeedsEvidence (./tests/reconcile-turn4.test.js:30:10)
+    TestContext.<anonymous> (./tests/reconcile-turn4.test.js:118:3)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: B-01j: order.id is null → Needs evidence
+not ok 34 - B-01j: order.id is null → Needs evidence
+  ---
+  duration_ms: 1.120665
+  type: 'test'
+  location: './tests/reconcile-turn4.test.js:122:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    B-01j order.id null: status must be Needs evidence
+    + actual - expected
+    
+    + 'Verified'
+    - 'Needs evidence'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'Needs evidence'
+  actual: 'Verified'
+  operator: 'strictEqual'
+  stack: |-
+    assertNeedsEvidence (./tests/reconcile-turn4.test.js:30:10)
+    TestContext.<anonymous> (./tests/reconcile-turn4.test.js:126:3)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: B-01k: order.id is empty string → Needs evidence
+not ok 35 - B-01k: order.id is empty string → Needs evidence
+  ---
+  duration_ms: 0.268058
+  type: 'test'
+  location: './tests/reconcile-turn4.test.js:130:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    B-01k order.id empty string: status must be Needs evidence
+    + actual - expected
+    
+    + 'Verified'
+    - 'Needs evidence'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'Needs evidence'
+  actual: 'Verified'
+  operator: 'strictEqual'
+  stack: |-
+    assertNeedsEvidence (./tests/reconcile-turn4.test.js:30:10)
+    TestContext.<anonymous> (./tests/reconcile-turn4.test.js:134:3)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: B-01l: order.items is not an array (object) → Needs evidence
+not ok 36 - B-01l: order.items is not an array (object) → Needs evidence
+  ---
+  duration_ms: 0.132833
+  type: 'test'
+  location: './tests/reconcile-turn4.test.js:138:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    B-01l items is object: status must be Needs evidence
+    + actual - expected
+    
+    + 'Verified'
+    - 'Needs evidence'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'Needs evidence'
+  actual: 'Verified'
+  operator: 'strictEqual'
+  stack: |-
+    assertNeedsEvidence (./tests/reconcile-turn4.test.js:30:10)
+    TestContext.<anonymous> (./tests/reconcile-turn4.test.js:141:3)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: B-01m: order.items is a string → Needs evidence
+not ok 37 - B-01m: order.items is a string → Needs evidence
+  ---
+  duration_ms: 0.124745
+  type: 'test'
+  location: './tests/reconcile-turn4.test.js:145:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    B-01m items is string: status must be Needs evidence
+    + actual - expected
+    
+    + 'Verified'
+    - 'Needs evidence'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'Needs evidence'
+  actual: 'Verified'
+  operator: 'strictEqual'
+  stack: |-
+    assertNeedsEvidence (./tests/reconcile-turn4.test.js:30:10)
+    TestContext.<anonymous> (./tests/reconcile-turn4.test.js:148:3)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: B-02: valid order + explicit events:[] → Verified, all zeros, no errors
+ok 38 - B-02: valid order + explicit events:[] → Verified, all zeros, no errors
+  ---
+  duration_ms: 0.220764
+  type: 'test'
+  ...
+# Subtest: B-03a: event id=0 (number) → Needs evidence
+not ok 39 - B-03a: event id=0 (number) → Needs evidence
+  ---
+  duration_ms: 0.190724
+  type: 'test'
+  location: './tests/reconcile-turn4.test.js:175:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    B-03a: id=0 must be Needs evidence
+    + actual - expected
+    
+    + 'Verified'
+    - 'Needs evidence'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'Needs evidence'
+  actual: 'Verified'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (./tests/reconcile-turn4.test.js:181:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: B-03b: event id=false (boolean) → Needs evidence
+not ok 40 - B-03b: event id=false (boolean) → Needs evidence
+  ---
+  duration_ms: 0.153538
+  type: 'test'
+  location: './tests/reconcile-turn4.test.js:186:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    B-03b: id=false must be Needs evidence
+    + actual - expected
+    
+    + 'Verified'
+    - 'Needs evidence'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'Needs evidence'
+  actual: 'Verified'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (./tests/reconcile-turn4.test.js:192:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: B-03c: event timestamp=" " (whitespace only) → Needs evidence
+not ok 41 - B-03c: event timestamp=" " (whitespace only) → Needs evidence
+  ---
+  duration_ms: 0.173274
+  type: 'test'
+  location: './tests/reconcile-turn4.test.js:197:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    B-03c: whitespace timestamp must be Needs evidence
+    + actual - expected
+    
+    + 'Verified'
+    - 'Needs evidence'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'Needs evidence'
+  actual: 'Verified'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (./tests/reconcile-turn4.test.js:203:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: B-03d: event timestamp="   " (multiple spaces) → Needs evidence
+not ok 42 - B-03d: event timestamp="   " (multiple spaces) → Needs evidence
+  ---
+  duration_ms: 0.219383
+  type: 'test'
+  location: './tests/reconcile-turn4.test.js:208:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    B-03d: whitespace timestamp must be Needs evidence
+    + actual - expected
+    
+    + 'Verified'
+    - 'Needs evidence'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'Needs evidence'
+  actual: 'Verified'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (./tests/reconcile-turn4.test.js:214:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: B-03e: event timestamp=42 (number) → Needs evidence
+not ok 43 - B-03e: event timestamp=42 (number) → Needs evidence
+  ---
+  duration_ms: 0.155077
+  type: 'test'
+  location: './tests/reconcile-turn4.test.js:219:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    B-03e: numeric timestamp must be Needs evidence
+    + actual - expected
+    
+    + 'Verified'
+    - 'Needs evidence'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'Needs evidence'
+  actual: 'Verified'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (./tests/reconcile-turn4.test.js:225:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: B-03f: event itemId=0 (number) → Needs evidence
+ok 44 - B-03f: event itemId=0 (number) → Needs evidence
+  ---
+  duration_ms: 0.102881
+  type: 'test'
+  ...
+# Subtest: B-03g: event packageId=99 (number) → Needs evidence
+ok 45 - B-03g: event packageId=99 (number) → Needs evidence
+  ---
+  duration_ms: 0.09197
+  type: 'test'
+  ...
+# Subtest: B-03h: nonempty syntactically valid ISO timestamp with explicit timezone → Verified
+ok 46 - B-03h: nonempty syntactically valid ISO timestamp with explicit timezone → Verified
+  ---
+  duration_ms: 0.090255
+  type: 'test'
+  ...
+# Subtest: B-03i: event id="" (empty string) → Needs evidence
+ok 47 - B-03i: event id="" (empty string) → Needs evidence
+  ---
+  duration_ms: 0.107239
+  type: 'test'
+  ...
+# Subtest: B-03j: event id="  " (whitespace id) → Needs evidence
+not ok 48 - B-03j: event id="  " (whitespace id) → Needs evidence
+  ---
+  duration_ms: 0.136307
+  type: 'test'
+  location: './tests/reconcile-turn4.test.js:274:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    B-03j: whitespace id must be Needs evidence
+    + actual - expected
+    
+    + 'Verified'
+    - 'Needs evidence'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'Needs evidence'
+  actual: 'Verified'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (./tests/reconcile-turn4.test.js:280:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: B-03k: invalid ISO date text "not-a-date" → Needs evidence
+not ok 49 - B-03k: invalid ISO date text "not-a-date" → Needs evidence
+  ---
+  duration_ms: 0.166303
+  type: 'test'
+  location: './tests/reconcile-turn4.test.js:285:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    B-03k: invalid date text must be Needs evidence
+    + actual - expected
+    
+    + 'Verified'
+    - 'Needs evidence'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'Needs evidence'
+  actual: 'Verified'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (./tests/reconcile-turn4.test.js:291:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: B-03l: duplicate order item IDs - events for that item held
+ok 50 - B-03l: duplicate order item IDs - events for that item held
+  ---
+  duration_ms: 0.22595
+  type: 'test'
+  ...
+# Subtest: B-04a: exact replay + valid sibling – all permutations identical
+ok 51 - B-04a: exact replay + valid sibling – all permutations identical
+  ---
+  duration_ms: 1.293227
+  type: 'test'
+  ...
+# Subtest: B-04b: same-ID valid/invalid package conflict + valid sibling – all permutations identical
+not ok 52 - B-04b: same-ID valid/invalid package conflict + valid sibling – all permutations identical
+  ---
+  duration_ms: 1.299292
+  type: 'test'
+  location: './tests/reconcile-turn4.test.js:356:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    B-04b perm 2 rows
+    + actual - expected
+    ... Skipped lines
+    
+      [
+        {
+          amountCents: 2000,
+          eligibleCents: 0,
+          id: 'EX',
+          itemId: 'I1',
+    +     packageId: 'PKG-WRONG',
+    -     packageId: 'PKG-A',
+          reason: 'Conflicting payloads for event ID EX',
+          status: 'Needs evidence',
+          timestamp: '2026-10-31T10:00:00Z'
+        },
+        {
+    ...
+          itemId: 'I1',
+    +     packageId: 'PKG-A',
+    -     packageId: 'PKG-WRONG',
+          reason: 'Conflicting payloads for event ID EX',
+          status: 'Needs evidence',
+          timestamp: '2026-10-31T10:00:00Z'
+        },
+        {
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0:
+      id: 'EX'
+      itemId: 'I1'
+      amountCents: 2000
+      packageId: 'PKG-A'
+      timestamp: '2026-10-31T10:00:00Z'
+      status: 'Needs evidence'
+      eligibleCents: 0
+      reason: 'Conflicting payloads for event ID EX'
+    1:
+      id: 'EX'
+      itemId: 'I1'
+      amountCents: 2000
+      packageId: 'PKG-WRONG'
+      timestamp: '2026-10-31T10:00:00Z'
+      status: 'Needs evidence'
+      eligibleCents: 0
+      reason: 'Conflicting payloads for event ID EX'
+    2:
+      id: 'EY'
+      itemId: 'I2'
+      amountCents: 1500
+      packageId: 'PKG-B'
+      timestamp: '2026-10-31T10:01:00Z'
+      status: 'Verified'
+      eligibleCents: 1500
+      reason: ~
+  actual:
+    0:
+      id: 'EX'
+      itemId: 'I1'
+      amountCents: 2000
+      packageId: 'PKG-WRONG'
+      timestamp: '2026-10-31T10:00:00Z'
+      status: 'Needs evidence'
+      eligibleCents: 0
+      reason: 'Conflicting payloads for event ID EX'
+    1:
+      id: 'EX'
+      itemId: 'I1'
+      amountCents: 2000
+      packageId: 'PKG-A'
+      timestamp: '2026-10-31T10:00:00Z'
+      status: 'Needs evidence'
+      eligibleCents: 0
+      reason: 'Conflicting payloads for event ID EX'
+    2:
+      id: 'EY'
+      itemId: 'I2'
+      amountCents: 1500
+      packageId: 'PKG-B'
+      timestamp: '2026-10-31T10:01:00Z'
+      status: 'Verified'
+      eligibleCents: 1500
+      reason: ~
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (./tests/reconcile-turn4.test.js:379:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: B-04c: different contents sharing ID AND timestamp – all permutations identical
+not ok 53 - B-04c: different contents sharing ID AND timestamp – all permutations identical
+  ---
+  duration_ms: 0.536093
+  type: 'test'
+  location: './tests/reconcile-turn4.test.js:392:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    B-04c perm 2 rows
+    + actual - expected
+    ... Skipped lines
+    
+      [
+        {
+    +     amountCents: 5000,
+    -     amountCents: 3000,
+          eligibleCents: 0,
+          id: 'EC1',
+          itemId: 'I1',
+          packageId: 'PKG-A',
+          reason: 'Conflicting payloads for event ID EC1',
+    ...
+        {
+    +     amountCents: 3000,
+    -     amountCents: 5000,
+          eligibleCents: 0,
+          id: 'EC1',
+          itemId: 'I1',
+          packageId: 'PKG-A',
+          reason: 'Conflicting payloads for event ID EC1',
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0:
+      id: 'EC1'
+      itemId: 'I1'
+      amountCents: 3000
+      packageId: 'PKG-A'
+      timestamp: '2026-10-31T10:00:00Z'
+      status: 'Needs evidence'
+      eligibleCents: 0
+      reason: 'Conflicting payloads for event ID EC1'
+    1:
+      id: 'EC1'
+      itemId: 'I1'
+      amountCents: 5000
+      packageId: 'PKG-A'
+      timestamp: '2026-10-31T10:00:00Z'
+      status: 'Needs evidence'
+      eligibleCents: 0
+      reason: 'Conflicting payloads for event ID EC1'
+    2:
+      id: 'EC2'
+      itemId: 'I1'
+      amountCents: 2000
+      packageId: 'PKG-A'
+      timestamp: '2026-10-31T10:01:00Z'
+      status: 'Verified'
+      eligibleCents: 2000
+      reason: ~
+  actual:
+    0:
+      id: 'EC1'
+      itemId: 'I1'
+      amountCents: 5000
+      packageId: 'PKG-A'
+      timestamp: '2026-10-31T10:00:00Z'
+      status: 'Needs evidence'
+      eligibleCents: 0
+      reason: 'Conflicting payloads for event ID EC1'
+    1:
+      id: 'EC1'
+      itemId: 'I1'
+      amountCents: 3000
+      packageId: 'PKG-A'
+      timestamp: '2026-10-31T10:00:00Z'
+      status: 'Needs evidence'
+      eligibleCents: 0
+      reason: 'Conflicting payloads for event ID EC1'
+    2:
+      id: 'EC2'
+      itemId: 'I1'
+      amountCents: 2000
+      packageId: 'PKG-A'
+      timestamp: '2026-10-31T10:01:00Z'
+      status: 'Verified'
+      eligibleCents: 2000
+      reason: ~
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (./tests/reconcile-turn4.test.js:408:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: B-04d: capped 3-event fixture with remainder cents – all permutations identical
+ok 54 - B-04d: capped 3-event fixture with remainder cents – all permutations identical
+  ---
+  duration_ms: 0.383215
+  type: 'test'
+  ...
+# Subtest: B-05a: replay multiplicity 1-10 combined with valid sibling – all permutations per count consistent
+ok 55 - B-05a: replay multiplicity 1-10 combined with valid sibling – all permutations per count consistent
+  ---
+  duration_ms: 2.12948
+  type: 'test'
+  ...
+# Subtest: B-06a: two large events capped at MAX_SAFE_INTEGER – accounting identity holds
+ok 56 - B-06a: two large events capped at MAX_SAFE_INTEGER – accounting identity holds
+  ---
+  duration_ms: 0.32283
+  type: 'test'
+  ...
+# Subtest: B-06b: multi-item cap reductions near MAX_SAFE_INTEGER – aggregates stay safe
+ok 57 - B-06b: multi-item cap reductions near MAX_SAFE_INTEGER – aggregates stay safe
+  ---
+  duration_ms: 0.126313
+  type: 'test'
+  ...
+# Subtest: B-06c: sum of capReductionCents across items near MAX_SAFE_INTEGER stays safe
+ok 58 - B-06c: sum of capReductionCents across items near MAX_SAFE_INTEGER stays safe
+  ---
+  duration_ms: 0.117633
+  type: 'test'
+  ...
+# Subtest: B-06d: aggregate overflow → Needs evidence, no Verified row advertises eligibleCents
+not ok 59 - B-06d: aggregate overflow → Needs evidence, no Verified row advertises eligibleCents
+  ---
+  duration_ms: 0.27158
+  type: 'test'
+  location: './tests/reconcile-turn4.test.js:574:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    B-06d: no Verified row should advertise eligibleCents when aggregate is held
+    
+    3 !== 0
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 0
+  actual: 3
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (./tests/reconcile-turn4.test.js:599:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: B-07a: bad amountCents event does not add to any aggregate bucket
+ok 60 - B-07a: bad amountCents event does not add to any aggregate bucket
+  ---
+  duration_ms: 0.16535
+  type: 'test'
+  ...
+# Subtest: B-07b: event with amountCents=Infinity → Needs evidence, aggregates unaffected
+ok 61 - B-07b: event with amountCents=Infinity → Needs evidence, aggregates unaffected
+  ---
+  duration_ms: 0.114665
+  type: 'test'
+  ...
+# Subtest: T-01: exact replay – second arrival is Duplicate; totalCents = 4200
+ok 62 - T-01: exact replay – second arrival is Duplicate; totalCents = 4200
+  ---
+  duration_ms: 3.343828
+  type: 'test'
+  ...
+# Subtest: T-01b: replay – payload field order does not affect Duplicate detection
+ok 63 - T-01b: replay – payload field order does not affect Duplicate detection
+  ---
+  duration_ms: 0.328798
+  type: 'test'
+  ...
+# Subtest: T-01c: replay multiplicity – only first counts; rest are Duplicate
+ok 64 - T-01c: replay multiplicity – only first counts; rest are Duplicate
+  ---
+  duration_ms: 0.730149
+  type: 'test'
+  ...
+# Subtest: T-02: same timestamp, distinct IDs → both Verified; totalCents = 6000
+ok 65 - T-02: same timestamp, distinct IDs → both Verified; totalCents = 6000
+  ---
+  duration_ms: 0.172276
+  type: 'test'
+  ...
+# Subtest: T-03: package mismatch → Needs evidence; totalCents = 0
+ok 66 - T-03: package mismatch → Needs evidence; totalCents = 0
+  ---
+  duration_ms: 0.146117
+  type: 'test'
+  ...
+# Subtest: T-04: conflicting payloads → entire ID group is Needs evidence
+ok 67 - T-04: conflicting payloads → entire ID group is Needs evidence
+  ---
+  duration_ms: 0.200134
+  type: 'test'
+  ...
+# Subtest: T-04b: conflicting IDs in both arrival orders still hold
+ok 68 - T-04b: conflicting IDs in both arrival orders still hold
+  ---
+  duration_ms: 0.156958
+  type: 'test'
+  ...
+# Subtest: T-05: per-item cap – eligible capped at paidCents; no row mislabelled Duplicate
+ok 69 - T-05: per-item cap – eligible capped at paidCents; no row mislabelled Duplicate
+  ---
+  duration_ms: 0.181939
+  type: 'test'
+  ...
+# Subtest: T-05b: different item caps enforced independently
+ok 70 - T-05b: different item caps enforced independently
+  ---
+  duration_ms: 0.368634
+  type: 'test'
+  ...
+# Subtest: T-06: invalid amountCents variants → Needs evidence
+ok 71 - T-06: invalid amountCents variants → Needs evidence
+  ---
+  duration_ms: 0.413898
+  type: 'test'
+  ...
+# Subtest: T-07: missing required fields → Needs evidence
+ok 72 - T-07: missing required fields → Needs evidence
+  ---
+  duration_ms: 0.957542
+  type: 'test'
+  ...
+# Subtest: T-08: unknown itemId → Needs evidence
+ok 73 - T-08: unknown itemId → Needs evidence
+  ---
+  duration_ms: 0.152632
+  type: 'test'
+  ...
+# Subtest: T-09: held item does not block sibling valid item
+ok 74 - T-09: held item does not block sibling valid item
+  ---
+  duration_ms: 0.097261
+  type: 'test'
+  ...
+# Subtest: T-10: reconcile does not mutate its input
+ok 75 - T-10: reconcile does not mutate its input
+  ---
+  duration_ms: 0.158564
+  type: 'test'
+  ...
+# Subtest: T-11: identical inputs produce identical outputs on repeated calls
+ok 76 - T-11: identical inputs produce identical outputs on repeated calls
+  ---
+  duration_ms: 0.172072
+  type: 'test'
+  ...
+# Subtest: T-13: aggregate status is Needs evidence if any row is; Verified otherwise
+ok 77 - T-13: aggregate status is Needs evidence if any row is; Verified otherwise
+  ---
+  duration_ms: 0.103565
+  type: 'test'
+  ...
+# Subtest: T-14: same timestamp, different IDs → not duplicates
+ok 78 - T-14: same timestamp, different IDs → not duplicates
+  ---
+  duration_ms: 0.11229
+  type: 'test'
+  ...
+# Subtest: T-15: same amountCents, different IDs → not duplicates
+ok 79 - T-15: same amountCents, different IDs → not duplicates
+  ---
+  duration_ms: 0.107529
+  type: 'test'
+  ...
+# Subtest: T-16: rows sorted timestamp ASC then id ASC
+ok 80 - T-16: rows sorted timestamp ASC then id ASC
+  ---
+  duration_ms: 0.114499
+  type: 'test'
+  ...
+# Subtest: T-17: malformed paidCents on item makes all events for that item Needs evidence
+ok 81 - T-17: malformed paidCents on item makes all events for that item Needs evidence
+  ---
+  duration_ms: 0.118521
+  type: 'test'
+  ...
+# Subtest: Accounting identity holds across a mixed fixture
+ok 82 - Accounting identity holds across a mixed fixture
+  ---
+  duration_ms: 0.104048
+  type: 'test'
+  ...
+1..82
+# tests 82
+# suites 0
+# pass 59
+# fail 23
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 101.521358
